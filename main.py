@@ -3,12 +3,10 @@ import os
 barang = []
 riwayat = []
 
-
 def bersihkan_layar(enter=True):
     if enter:
         input("\nTekan Enter untuk melanjutkan...")
     os.system("cls" if os.name == "nt" else "clear")
-
 
 # file & laporan (orang 4)
 
@@ -54,6 +52,7 @@ def laporan():
     print("Total stok barang:", total)
 
     print("\n-- Stok menipis --")
+    judul()
     for b in barang:
         if b["stok"] <= 5:
             tampil_satu(b)
@@ -62,8 +61,9 @@ def laporan():
     msk = 0
     klr = 0
     duit = 0
+    print("Jenis".ljust(8), "Kode".ljust(8), "Nama Barang".ljust(25), "Jumlah")
     for r in riwayat:
-        print(r[0], r[1], r[2], "x", r[3])
+        print(r[0].ljust(8), r[1].ljust(8), r[2][:25].ljust(25), r[3])
         if r[0] == "MASUK":
             msk = msk + r[3]
         else:
@@ -89,6 +89,8 @@ def cari_barang():
     ketemu = False
     for b in barang:
         if kata == b["kode"].lower() or kata in b["nama"].lower():
+            if ketemu == False:
+                judul()
             tampil_satu(b)
             ketemu = True
     if ketemu == False:
@@ -119,6 +121,7 @@ def urut():
                 data[j] = data[j + 1]
                 data[j + 1] = tmp
 
+    judul()
     for b in data:
         tampil_satu(b)
 
@@ -160,6 +163,7 @@ def jual():
         print("Barang tidak ditemukan.")
         return
     b = barang[i]
+    judul()
     tampil_satu(b)
     jml = angka("Masukkan jumlah barang yang dibeli: ")
     if jml == 0:
@@ -176,12 +180,20 @@ def jual():
 
 # CRUD barang (orang 1)
 
+def judul():
+    print("-" * 63)
+    print("Kode".ljust(8), "Nama Barang".ljust(25), "Harga".ljust(12), "Stok".ljust(6), "Status")
+    print("-" * 63)
+
 def tampil_satu(b):
-    print(b["kode"], "-", b["nama"], "| Harga: Rp", b["harga"], "| Stok:", b["stok"], "| Status:", status(b["stok"]))
+    harga = "Rp " + str(b["harga"])
+    print(b["kode"].ljust(8), b["nama"][:25].ljust(25), harga.ljust(12), str(b["stok"]).ljust(6), status(b["stok"]))
 
 def tampil():
     if len(barang) == 0:
         print("Data barang belum tersedia.")
+        return
+    judul()
     for b in barang:
         tampil_satu(b)
 
@@ -310,6 +322,7 @@ def main():
         else:
             salah += 1
             print("Login gagal")
+            bersihkan_layar()
     print("Program selesai")
 
 main()
