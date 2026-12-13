@@ -1,0 +1,5 @@
+B01;Beras 5kg;70000;10
+B02;Minyak Goreng;18000;4
+B03;Mie Instan;3500;50
+B04;konsol;100000;5
+B09;lolo;1000;10000
